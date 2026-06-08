@@ -1,4 +1,6 @@
 // @ts-check
+import dotenv from 'dotenv';
+dotenv.config();
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -31,7 +33,10 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    storageState: 'auth.json',
+
   },
+
 
   /* Configure projects for major browsers */
   projects: [

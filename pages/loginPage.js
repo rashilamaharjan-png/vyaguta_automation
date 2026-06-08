@@ -7,7 +7,7 @@ export class LoginPage {
 
         // Locators
         this.continueWithGoogleBtn =
-            page.getByRole('link', {name: 'Continue with Google'});
+            page.getByRole('link', { name: 'Continue with Google' });
     }
 
     async goto() {
@@ -20,5 +20,6 @@ export class LoginPage {
             path: 'auth.json'
         });
     }
+
 }
 

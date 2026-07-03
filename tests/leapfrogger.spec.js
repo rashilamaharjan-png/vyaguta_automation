@@ -26,8 +26,8 @@ test('Add Leapfrogger', async ({ page }) => {
     await leapfroggerPage.selectDepartment(addLeapfrogger.officialInformation.department);
     await leapfroggerPage.selectLeaveIssuer(addLeapfrogger.officialInformation.leaveIssuerName);
     await leapfroggerPage.selectTeamManager(addLeapfrogger.officialInformation.teamManagerName);
-    // await leapfroggerPage.setAvailabilityTime(page, "10:00 AM");
-    // await leapfroggerPage.setEndTime(addLeapfrogger.officialInformation.endTime);
+    // await leapfroggerPage.setAvailabilityTime(page, "09:00 AM");
+    // await leapfroggerPage.setEndTime(page, "06:00 PM");
     // await leapfroggerPage.uploadPhoto('testData/profile.png');
 
 });

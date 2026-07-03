@@ -68,22 +68,34 @@ export class LeapfroggerPage {
     }
 
     async selectLeaveIssuer(leaveIssuerName) {
+        // await this.page.locator('#react-select-3-placeholder').selectOption('Aashish Sharma');
+        // await this.page.pause();
+        // await this.page.locator('#react-select-3-placeholder').tobeVisible();
+
         await this.leaveIssuer.click();
         await expect(this.leaveIssuer).toHaveAttribute('aria-expanded', 'true');
         await this.leaveIssuer.fill(leaveIssuerName);
+        await this.page.waitForTimeout(1000);
         await this.page.keyboard.press('Enter');
-        await expect(this.leaveIssuer).toHaveValue(leaveIssuerName);
+                // await this.page.waitForTimeout(1000);
+
+        await expect(this.leaveIssuer).toContainText(leaveIssuerName);
+        // const dd = this.leaveIssuer;
+        // await dd.selectOption("Aashish Sharma");
     }
 
     async selectTeamManager(teamManagerName) {
         await this.teamManager.click();
         await this.teamManager.fill(teamManagerName);
         await this.page.keyboard.press('Enter');
+        await expect(this.teamManager).toContainText(teamManagerName);
+        // const dd = this.teamManager;
+        // await dd.selectOption("Aashish Sharma");
     }
 
-    async setAvailabilityTime(page, newTime) {
-        const selectControl = page.locator('.time-select__control');
-        const selectInput = page.locator('.time-select__input');
+    async setAvailabilityTime(page, startTime) {
+        const selectControl = page.locator('.time-select__control').first();
+        const selectInput = page.locator('.time-select__input').first();
 
         // Open the dropdown
         await selectControl.click();
@@ -92,11 +104,11 @@ export class LeapfroggerPage {
         // Clear existing value and type new time
         await selectInput.press('Control+A');
         await selectInput.press('Delete');
-        await selectInput.type(newTime, { delay: 50 });
+        await selectInput.type(startTime, { delay: 50 });
 
         // Wait for option and select it
         await page.waitForSelector('.time-select__option', { state: 'visible' });
-        await page.locator('.time-select__option', { hasText: newTime }).click();
+        await page.locator('.time-select__option', { hasText: startTime }).click();
     }
 
 
@@ -106,10 +118,22 @@ export class LeapfroggerPage {
     //     await this.availabilityTime1.fill(startTime, { delay: 50 });
     // }
 
-    async setEndTime(endTime) {
-        await this.availabilityTime2.click();
-        await this.availabilityTime2.clear();
-        await this.availabilityTime2.fill(endTime);
+    async setAvailabilityTime(page, endTime) {
+        const selectControl = page.locator('.time-select__control').nth(1);
+        const selectInput = page.locator('.time-select__input').nth(1);
+
+        // Open the dropdown
+        await selectControl.click();
+        // await page.waitForSelector('.time-select__menu', { state: 'visible' });
+
+        // Clear existing value and type new time
+        await selectInput.press('Control+A');
+        await selectInput.press('Delete');
+        await selectInput.type(endTime, { delay: 50 });
+
+        // Wait for option and select it
+        await page.waitForSelector('.time-select__option', { state: 'visible' });
+        await page.locator('.time-select__option', { hasText: endTime }).click();
     }
 
     // await this.workingshift.click();
